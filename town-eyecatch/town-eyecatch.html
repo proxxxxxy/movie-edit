@@ -49,6 +49,9 @@ small,time{font-size:13px;color:var(--dim);font-weight:500;font-variant-numeric:
 #notice{color:#ff9955}
 @media(max-width:940px){main{padding:0 3% 34px}.layout{display:block}header{height:76px;margin-bottom:20px}aside{margin-top:25px}#list{display:grid;grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.brand{font-size:18px;gap:9px}.brand svg{width:32px;height:32px}.brand small{font-size:12px;padding-left:10px}header{height:64px;margin-bottom:13px}main{padding-inline:14px}a{font-size:13px;padding:8px}.info{padding:14px 0}.actions{padding-top:10px;font-size:13px}#list{display:flex}#list button{padding:7px 10px}#play{width:55px;height:55px}.buttons button{width:40px;height:40px}button{padding:9px 6px}p{font-size:12px}.screen{border-radius:7px}#list img{max-width:110px}.actions .buttons{gap:5px}.actions svg{width:17px}.actions{gap:4px}}
+.actions .buttons button{width:auto;height:auto;border:1px solid transparent;border-radius:7px;padding:9px 8px;white-space:nowrap}
+.actions .buttons button[aria-pressed=true]{border-color:#78432f}
+@media(max-width:620px){.actions .buttons button{padding:9px 5px;gap:4px}}
 </style>
 <main>
 <header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" stroke-width="2.4"/><path d="M3 22H37M5.5 28H34.5" stroke-width="2.4"/><circle cx="25" cy="14" r="3.5" fill="#ff7039" stroke="none"/></svg>都瀬沿線<small>アイキャッチ</small></div>
