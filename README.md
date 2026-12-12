@@ -2,9 +2,11 @@
 
 ## [town-eyecatch](town-eyecatch/)
 
-都瀬沿線のアイキャッチ8本。各1.4〜4.2秒、フルHD・30fps、オリジナルのステレオ音源付き。
+都瀬沿線のアイキャッチ9本。各1.4〜4.8秒、フルHD・30fps、オリジナルのステレオ音源付き。
 
-**試写する**　[単体版HTMLをダウンロード](https://github.com/proxxxxxy/movie-edit/raw/refs/heads/main/town-eyecatch/town-eyecatch.html)してブラウザで開き、中央の再生ボタンを押してください。GitHubのファイル表示画面では再生できません。スマホでHTMLを開けない場合は [8本の試写用MP4](town-eyecatch/Preview.mp4) を使えます。
+[ブラウザで再生](https://proxxxxxy.github.io/movie-edit/town-eyecatch/)　·　[汐見台・白い庭](https://proxxxxxy.github.io/movie-edit/town-eyecatch/#09_WhiteGarden)
+
+**試写する**　[単体版HTMLをダウンロード](https://github.com/proxxxxxy/movie-edit/raw/refs/heads/main/town-eyecatch/town-eyecatch.html)してブラウザで開き、中央の再生ボタンを押してください。GitHubのファイル表示画面では再生できません。スマホでHTMLを開けない場合は [9本の試写用MP4](town-eyecatch/Preview.mp4) を使えます。
 
 **編集に使う**　[素材一式のZIP](town-eyecatch/Tose-Pack.zip) に個別のMP4、WAV、制作スクリプトを収録しています。[映像](town-eyecatch/clips/) と [音源](town-eyecatch/audio/) を1本ずつ選ぶこともできます。
 

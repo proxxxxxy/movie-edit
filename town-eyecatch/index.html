@@ -72,13 +72,15 @@ small,time{font-size:13px;color:var(--dim);font-weight:500;font-variant-numeric:
 <a id="wav" download>WAV</a></div></div>
 <p id="notice" role="status"></p>
 </section>
-<aside><div class="row"><h2>クリップ一覧</h2><small>全8本</small></div><div id="list"></div></aside>
+<aside><div class="row"><h2>クリップ一覧</h2><small id="count"></small></div><div id="list"></div></aside>
 </div></main>
 <script>
 const tracks=[['01_Tose','都瀬の朝','オープニング',3.5],['02_Shiomidai','汐見台','駅に到着',3.2],['03_Door','未知の扉','初見探索',2.3],['04_DoubleTake','二度見','ツッコミ',1.4],['05_Road','道路の修正','検証',2.6],['06_Dusk','都瀬の夕暮れ','昼から夜へ',4.2],['07_Suito','水都と酔都','地上から地下へ',3.6],['08_Transit','都瀬ロゴ','場面転換',1.5]];
+tracks.push(['09_WhiteGarden','汐見台・白い庭','湖を囲むホテル',4.8]);
 const bundle=null;
 const $=id=>document.getElementById(id), v=$('v'), list=$('list');
 let idx=0, mode='', serial=0;
+$('count').textContent='全'+tracks.length+'本';
 function url(i,poster=false){return bundle?bundle[i][+poster]:(poster?'posters/':'clips/')+tracks[i][0]+(poster?'.webp':'.mp4')}
 if(bundle){$('pack').hidden=$('wav').hidden=true}
 tracks.forEach(([id,title,desc,duration],i)=>{
@@ -107,9 +109,11 @@ for(const id of ['auto','loop'])$(id).onclick=()=>{
  mode=mode===id?'':id;
  for(const key of ['auto','loop'])$(key).setAttribute('aria-pressed',String(mode===key));
  v.loop=mode==='loop';
- if(mode&&v.paused){if(v.ended&&mode==='auto')select((idx+1)%8,true);else play()}
+ if(mode&&v.paused){if(v.ended&&mode==='auto')select(idx+1,true);else play()}
 };
-v.onended=()=>{if(mode==='auto'&&idx<7)select(idx+1,true);else{$('play').hidden=false;v.controls=false}};
+v.onended=()=>{if(mode==='auto'&&idx<tracks.length-1)select(idx+1,true);else{$('play').hidden=false;v.controls=false}};
 v.onplaying=()=>{$('play').hidden=true;v.controls=true};
-select(0,false);
+function openClip(){select(Math.max(0,tracks.findIndex(([id])=>id===location.hash.slice(1))),false)}
+window.addEventListener('hashchange',openClip);
+openClip();
 </script></html>
