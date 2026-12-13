@@ -55,7 +55,7 @@ small,time{font-size:13px;color:var(--dim);font-weight:500;font-variant-numeric:
 </style>
 <main>
 <header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" stroke-width="2.4"/><path d="M3 22H37M5.5 28H34.5" stroke-width="2.4"/><circle cx="25" cy="14" r="3.5" fill="#ff7039" stroke="none"/></svg>都瀬沿線<small>アイキャッチ</small></div>
-<a href="Tose-Pack.zip" id="pack" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>一括保存</a></header>
+<a href="Tose-Pack.zip?v=10" id="pack" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>一括保存</a></header>
 <div class="layout">
 <section>
 <div class="screen"><video id="v" preload="metadata" playsinline aria-label="プレビュー"></video>
@@ -81,7 +81,7 @@ const bundle=null;
 const $=id=>document.getElementById(id), v=$('v'), list=$('list');
 let idx=0, mode='', serial=0;
 $('count').textContent='全'+tracks.length+'本';
-function url(i,poster=false){return bundle?bundle[i][+poster]:(poster?'posters/':'clips/')+tracks[i][0]+(poster?'.webp':'.mp4')}
+function url(i,poster=false){return bundle?bundle[i][+poster]:(poster?'posters/':'clips/')+tracks[i][0]+(poster?'.webp':'.mp4')+(tracks[i][0]==='09_WhiteGarden'?'?v=10':'')}
 if(bundle){$('pack').hidden=$('wav').hidden=true}
 tracks.forEach(([id,title,desc,duration],i)=>{
  const b=document.createElement('button');
